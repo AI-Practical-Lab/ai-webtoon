@@ -1,0 +1,37 @@
+一、部署及升级方案：
+
+1、停止旧容器
+sudo docker compose -f docker-compose.prod.yml stop frontend backend celery_worker
+
+2、移除旧容器
+sudo docker compose -f docker-compose.prod.yml rm -f frontend backend celery_worker
+
+3、修改docker-compose.prod.yml中 backend  frontend  celery_worker的镜像版本
+
+4、构建新镜像
+sudo docker compose -f docker-compose.prod.yml build frontend backend
+
+5、启动新容器
+sudo docker compose -f docker-compose.prod.yml up -d frontend backend celery_worker
+
+
+scp docker-compose.prod.yml root@182.92.3.143:/home/ai_mjpt/creationPlatform-dist
+
+
+tar -czvf daima.tar.gz backend frontend
+
+
+scp daima.tar.gz root@182.92.3.143:/home/ai_mjpt/creationPlatform-dist
+
+tar -xzvf daima.tar.gz
+
+
+
+二、数据库变更
+
+1、生成数据库表迁移脚本.py文件，如文件 ： backend/app/migrate_script_project_id.py；
+2、进入到后端容器，执行迁移脚本
+ # 进入容器	
+ docker compose exec backend bash
+ # 执行脚本
+ python -m app.migrate_script_project_id

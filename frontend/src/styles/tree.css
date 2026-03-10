@@ -1,0 +1,59 @@
+.ant-tree {
+  background: transparent !important;
+  color: #cbd5e1 !important; /* slate-300 */
+  font-size: 18px !important; /* 增大字体 */
+  line-height: 2.5 !important; /* 增加行高 */
+}
+
+.ant-tree .ant-tree-node-content-wrapper {
+  transition: all 0.2s;
+  border-radius: 6px;
+  padding: 4px 0 !important; /* 增加点击区域 */
+}
+
+.ant-tree .ant-tree-node-content-wrapper:hover {
+  background-color: #1e293b !important; /* slate-800 */
+  color: #e2e8f0 !important; /* slate-200 */
+}
+
+.ant-tree .ant-tree-node-selected .ant-tree-node-content-wrapper {
+  background-color: #334155 !important; /* slate-700 */
+  color: #ffffff !important; /* white text */
+  font-weight: 500;
+}
+
+/* 覆盖可能导致白色背景的其他状态 */
+.ant-tree-node-content-wrapper.ant-tree-node-selected,
+.ant-tree-node-selected .ant-tree-node-content-wrapper {
+    background-color: #334155 !important;
+}
+
+.ant-tree .ant-tree-switcher {
+  color: #64748b !important; /* slate-500 */
+}
+
+/* Modal Dark Styles */
+.dark-modal .ant-modal-content {
+  background: rgba(30, 41, 59, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark-modal .ant-modal-header {
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+}
+
+.dark-modal .ant-modal-title {
+  color: #e2e8f0 !important; /* slate-200 */
+}
+
+.dark-modal .ant-modal-close {
+  color: #94a3b8 !important; /* slate-400 */
+}
+
+.dark-modal .ant-modal-close:hover {
+  color: #fff !important;
+}
